@@ -1,12 +1,14 @@
 class Solution {
 public:
     vector<int> runningSum(vector<int>& nums) {
-        int currentsum = 0;
         vector<int> sum;
+        int currentSum = nums[0];
+        sum.push_back(currentSum);
+        for(int i =1;i<nums.size();i++){
+            currentSum += nums[i];
 
-        for(int i = 0; i < nums.size(); i++){
-            currentsum = currentsum + nums[i];
-            sum.push_back(currentsum);
+            sum.push_back(currentSum);
+
         }
 
         return sum;
